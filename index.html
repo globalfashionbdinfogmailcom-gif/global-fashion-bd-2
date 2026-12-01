@@ -3,171 +3,598 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>গ্লোবাল ফ্যাশন বিডি</title>
+  <title>গ্লোবাল ফ্যাশন বিডি — এক্সক্লুসিভ শাড়ি কালেকশন</title>
   <style>
+    * {
+      box-sizing: border-box;
+    }
     body {
       margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f7f7f7;
-      color: #222;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f3f4f6;
+      color: #111827;
+    }
+    .top-bar {
+      background: #991b1b;
+      color: #ffffff;
+      text-align: center;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
     }
     header {
-      background: #1f2937;
-      color: #fff;
-      padding: 20px 16px;
+      background: linear-gradient(135deg, #111827, #1f2937);
+      color: #ffffff;
+      padding: 22px 16px;
       text-align: center;
     }
     header h1 {
       margin: 0 0 6px;
-      font-size: 24px;
+      font-size: 26px;
+      letter-spacing: 0.3px;
     }
     header p {
       margin: 0;
       font-size: 14px;
       color: #e5e7eb;
     }
-    .offer-box {
-      max-width: 960px;
-      margin: 16px auto 0;
-      padding: 14px 16px;
-      background: #fff7ed;
-      border: 1px solid #fdba74;
-      border-radius: 8px;
+    .offer-section {
+      max-width: 1080px;
+      margin: 18px auto 0;
+      padding: 0 14px;
+    }
+    .offer-card {
+      background: #ffffff;
+      border-left: 5px solid #dc2626;
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    }
+    .offer-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #b91c1c;
+      margin-bottom: 10px;
+    }
+    .offer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
       font-size: 14px;
-      line-height: 1.6;
-      color: #7c2d12;
+      line-height: 1.55;
+      color: #374151;
+    }
+    .offer-pill {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .offer-pill strong {
+      color: #991b1b;
+      display: block;
+      margin-bottom: 3px;
     }
     .container {
-      max-width: 960px;
-      margin: 18px auto;
+      max-width: 1080px;
+      margin: 22px auto;
       padding: 0 14px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
     }
     .card {
-      background: #fff;
-      border-radius: 8px;
+      background: #ffffff;
+      border-radius: 12px;
       padding: 12px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
+      border: 1px solid #e5e7eb;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.11);
+    }
+    .img-wrap {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #e5e7eb;
+      margin-bottom: 10px;
+    }
+    .badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 5px;
     }
     .card img {
       width: 100%;
-      height: 220px;
+      height: 230px;
       object-fit: cover;
-      border-radius: 6px;
-      background: #e5e7eb;
-      margin-bottom: 10px;
+      display: block;
     }
     .card h2 {
       margin: 0 0 6px;
       font-size: 16px;
+      color: #111827;
     }
-    .price {
-      font-size: 15px;
-      font-weight: bold;
-      color: #b91c1c;
-      margin-bottom: 10px;
+    .blouse-note {
+      font-size: 12px;
+      color: #0f766e;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .price-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+    .old-price {
+      font-size: 14px;
+      color: #dc2626;
+      text-decoration: line-through;
+      text-decoration-color: #dc2626;
+      text-decoration-thickness: 2px;
+      font-weight: 600;
+    }
+    .new-price {
+      font-size: 19px;
+      font-weight: 800;
+      color: #0f766e;
+    }
+    .combo-note {
+      font-size: 12px;
+      color: #4b5563;
+      margin-bottom: 12px;
     }
     .btn {
       display: block;
       text-align: center;
       background: #16a34a;
-      color: #fff;
+      color: #ffffff;
       text-decoration: none;
-      padding: 10px 12px;
-      border-radius: 6px;
+      padding: 11px 12px;
+      border-radius: 8px;
       font-size: 14px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background: #15803d;
+    }
+    .order-section {
+      max-width: 820px;
+      margin: 28px auto;
+      padding: 0 14px;
+    }
+    .order-box {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      border: 1px solid #e5e7eb;
+    }
+    .order-box h2 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      color: #111827;
+    }
+    .order-sub {
+      font-size: 13px;
+      color: #4b5563;
+      margin-bottom: 16px;
+      line-height: 1.55;
+    }
+    .bkash-alert {
+      background: #fff1f2;
+      border: 1.5px solid #e11d48;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 18px;
+      color: #881337;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+    .bkash-num {
+      font-size: 17px;
+      font-weight: 800;
+      color: #be123c;
+      letter-spacing: 0.4px;
+    }
+    .form-group {
+      margin-bottom: 14px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #1f2937;
+    }
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #ffffff;
+    }
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .check-item input {
+      accent-color: #16a34a;
+      width: 16px;
+      height: 16px;
+    }
+    .summary-box {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 10px;
+      padding: 14px;
+      margin: 16px 0;
+      font-size: 14px;
+      line-height: 1.75;
+      color: #14532d;
+    }
+    .submit-wa {
+      width: 100%;
+      background: #16a34a;
+      color: #ffffff;
+      border: none;
+      padding: 13px 16px;
+      border-radius: 9px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .submit-wa:hover {
+      background: #15803d;
     }
     footer {
+      background: #111827;
+      color: #d1d5db;
       text-align: center;
-      padding: 20px;
+      padding: 20px 14px;
       font-size: 13px;
-      color: #555;
+      margin-top: 28px;
+      line-height: 1.75;
     }
   </style>
 </head>
 <body>
+  <div class="top-bar">
+    ৩৫% ডিসকাউন্ট অফার | ১টি ৳999 | ২টি ৳1,899 | ৩টি ৳2,899 | সারা দেশে ২৪–৪৮ ঘণ্টায় হোম ডেলিভারি
+  </div>
+
   <header>
     <h1>গ্লোবাল ফ্যাশন বিডি</h1>
-    <p>এক্সক্লুসিভ শাড়ি কালেকশন</p>
+    <p>সরাসরি ইমপোর্ট করা প্রিমিয়াম শাড়ি — প্রতিটি শাড়ির সাথে কমপ্লিট রেডি ব্লাউজ ফিটিংসহ</p>
   </header>
 
-  <div class="offer-box">
-    <strong>অফার:</strong> ১টি শাড়ি ৯৯৯ টাকা | ২টি নিলে ১,৮৯৯ টাকা।<br />
-    সারা বাংলাদেশে ২৪–৪৮ ঘণ্টার মধ্যে হোম ডেলিভারি। ডেলিভারি চার্জ ১৫০ টাকা (অগ্রিম প্রদান করে অর্ডার কনফার্ম করতে হবে)।
-  </div>
+  <section class="offer-section">
+    <div class="offer-card">
+      <div class="offer-title">বিশেষ ৩৫% ডিসকাউন্ট অফার ও অর্ডার নীতিমালা</div>
+      <div class="offer-grid">
+        <div class="offer-pill">
+          <strong>৩৫% ছাড় ও কম্বো মূল্য</strong>
+          রেগুলার প্রাইস ৳1,537 থেকে ৩৫% ছাড়ে ১টি শাড়ি ৳999 | ২টি একত্রে ৳1,899 | ৩টি একত্রে ৳2,899
+        </div>
+        <div class="offer-pill">
+          <strong>অগ্রিম ডেলিভারি চার্জ</strong>
+          ১টিতে ৳150 | ২টিতে ৳300 | ৩টিতে ৳400 — বুকিং লক করতে বিকাশ সেন্ড মানি (01351516231) পাঠাতে হবে
+        </div>
+        <div class="offer-pill">
+          <strong>কমপ্লিট ব্লাউজ ও কুরিয়ার মেমো</strong>
+          প্রতি শাড়ির সাথে রেডি ব্লাউজ সাইজ অনুযায়ী ফিটিং করে দেওয়া হয়; পার্সেল চেক সুবিধা ও কুরিয়ার স্লিপসহ বুকিং মেমো পাঠানো হয়
+        </div>
+      </div>
+    </div>
+  </section>
 
   <main class="container">
     <div class="card">
-      <img src="saree1.jpg" alt="শাড়ি কালেকশন ০১" />
+      <div class="img-wrap">
+        <span class="badge">৩৫% ছাড়</span>
+        <img src="saree1.jpg" alt="শাড়ি কালেকশন ০১" />
+      </div>
       <h2>শাড়ি কালেকশন ০১</h2>
-      <div class="price">৯৯৯ টাকা (২টি ১,৮৯৯ টাকা)</div>
-      <a class="btn" href="https://wa.me/8801700000000?text=আমি%20গ্লোবাল%20ফ্যাশন%20বিডি%20থেকে%20শাড়ি%20০১%20অর্ডার%20করতে%20চাই">WhatsApp-এ অর্ডার করুন</a>
+      <div class="blouse-note">✓ কমপ্লিট রেডি ব্লাউজসহ</div>
+      <div class="price-box">
+        <span class="old-price">৳1,537</span>
+        <span class="new-price">৳999</span>
+      </div>
+      <div class="combo-note">২টি ৳1,899 | ৩টি ৳2,899</div>
+      <button type="button" class="btn" onclick="selectSareeAndScroll('শাড়ি কালেকশন ০১')">এই শাড়ি সিলেক্ট করুন</button>
     </div>
 
     <div class="card">
-      <img src="saree2.jpg" alt="শাড়ি কালেকশন ০২" />
+      <div class="img-wrap">
+        <span class="badge">৩৫% ছাড়</span>
+        <img src="saree2.jpg" alt="শাড়ি কালেকশন ০২" />
+      </div>
       <h2>শাড়ি কালেকশন ০২</h2>
-      <div class="price">৯৯৯ টাকা (২টি ১,৮৯৯ টাকা)</div>
-      <a class="btn" href="https://wa.me/8801700000000?text=আমি%20গ্লোবাল%20ফ্যাশন%20বিডি%20থেকে%20শাড়ি%20০২%20অর্ডার%20করতে%20চাই">WhatsApp-এ অর্ডার করুন</a>
+      <div class="blouse-note">✓ কমপ্লিট রেডি ব্লাউজসহ</div>
+      <div class="price-box">
+        <span class="old-price">৳1,537</span>
+        <span class="new-price">৳999</span>
+      </div>
+      <div class="combo-note">২টি ৳1,899 | ৩টি ৳2,899</div>
+      <button type="button" class="btn" onclick="selectSareeAndScroll('শাড়ি কালেকশন ০২')">এই শাড়ি সিলেক্ট করুন</button>
     </div>
 
     <div class="card">
-      <img src="saree3.jpg" alt="শাড়ি কালেকশন ০৩" />
+      <div class="img-wrap">
+        <span class="badge">৩৫% ছাড়</span>
+        <img src="saree3.jpg" alt="শাড়ি কালেকশন ০৩" />
+      </div>
       <h2>শাড়ি কালেকশন ০৩</h2>
-      <div class="price">৯৯৯ টাকা (২টি ১,৮৯৯ টাকা)</div>
-      <a class="btn" href="https://wa.me/8801700000000?text=আমি%20গ্লোবাল%20ফ্যাশন%20বিডি%20থেকে%20শাড়ি%20০৩%20অর্ডার%20করতে%20চাই">WhatsApp-এ অর্ডার করুন</a>
+      <div class="blouse-note">✓ কমপ্লিট রেডি ব্লাউজসহ</div>
+      <div class="price-box">
+        <span class="old-price">৳1,537</span>
+        <span class="new-price">৳999</span>
+      </div>
+      <div class="combo-note">২টি ৳1,899 | ৩টি ৳2,899</div>
+      <button type="button" class="btn" onclick="selectSareeAndScroll('শাড়ি কালেকশন ০৩')">এই শাড়ি সিলেক্ট করুন</button>
     </div>
 
     <div class="card">
-      <img src="saree4.jpg" alt="শাড়ি কালেকশন ০৪" />
+      <div class="img-wrap">
+        <span class="badge">৩৫% ছাড়</span>
+        <img src="saree4.jpg" alt="শাড়ি কালেকশন ০৪" />
+      </div>
       <h2>শাড়ি কালেকশন ০৪</h2>
-      <div class="price">৯৯৯ টাকা (২টি ১,৮৯৯ টাকা)</div>
-      <a class="btn" href="https://wa.me/8801700000000?text=আমি%20গ্লোবাল%20ফ্যাশন%20বিডি%20থেকে%20শাড়ি%20০৪%20অর্ডার%20করতে%20চাই">WhatsApp-এ অর্ডার করুন</a>
+      <div class="blouse-note">✓ কমপ্লিট রেডি ব্লাউজসহ</div>
+      <div class="price-box">
+        <span class="old-price">৳1,537</span>
+        <span class="new-price">৳999</span>
+      </div>
+      <div class="combo-note">২টি ৳1,899 | ৩টি ৳2,899</div>
+      <button type="button" class="btn" onclick="selectSareeAndScroll('শাড়ি কালেকশন ০৪')">এই শাড়ি সিলেক্ট করুন</button>
     </div>
 
     <div class="card">
-      <img src="saree5.jpg" alt="শাড়ি কালেকশন ০৫" />
+      <div class="img-wrap">
+        <span class="badge">৩৫% ছাড়</span>
+        <img src="saree5.jpg" alt="শাড়ি কালেকশন ০৫" />
+      </div>
       <h2>শাড়ি কালেকশন ০৫</h2>
-      <div class="price">৯৯৯ টাকা (২টি ১,৮৯৯ টাকা)</div>
-      <a class="btn" href="https://wa.me/8801700000000?text=আমি%20গ্লোবাল%20ফ্যাশন%20বিডি%20থেকে%20শাড়ি%20০৫%20অর্ডার%20করতে%20চাই">WhatsApp-এ অর্ডার করুন</a>
+      <div class="blouse-note">✓ কমপ্লিট রেডি ব্লাউজসহ</div>
+      <div class="price-box">
+        <span class="old-price">৳1,537</span>
+        <span class="new-price">৳999</span>
+      </div>
+      <div class="combo-note">২টি ৳1,899 | ৩টি ৳2,899</div>
+      <button type="button" class="btn" onclick="selectSareeAndScroll('শাড়ি কালেকশন ০৫')">এই শাড়ি সিলেক্ট করুন</button>
     </div>
 
     <div class="card">
-      <img src="saree6.jpg" alt="শাড়ি কালেকশন ০৬" />
+      <div class="img-wrap">
+        <span class="badge">৩৫% ছাড়</span>
+        <img src="saree6.jpg" alt="শাড়ি কালেকশন ০৬" />
+      </div>
       <h2>শাড়ি কালেকশন ০৬</h2>
-      <div class="price">৯৯৯ টাকা (২টি ১,৮৯৯ টাকা)</div>
-      <a class="btn" href="https://wa.me/8801700000000?text=আমি%20গ্লোবাল%20ফ্যাশন%20বিডি%20থেকে%20শাড়ি%20০৬%20অর্ডার%20করতে%20চাই">WhatsApp-এ অর্ডার করুন</a>
+      <div class="blouse-note">✓ কমপ্লিট রেডি ব্লাউজসহ</div>
+      <div class="price-box">
+        <span class="old-price">৳1,537</span>
+        <span class="new-price">৳999</span>
+      </div>
+      <div class="combo-note">২টি ৳1,899 | ৩টি ৳2,899</div>
+      <button type="button" class="btn" onclick="selectSareeAndScroll('শাড়ি কালেকশন ০৬')">এই শাড়ি সিলেক্ট করুন</button>
     </div>
 
     <div class="card">
-      <img src="saree7.jpg" alt="শাড়ি কালেকশন ০৭" />
+      <div class="img-wrap">
+        <span class="badge">৩৫% ছাড়</span>
+        <img src="saree7.jpg" alt="শাড়ি কালেকশন ০৭" />
+      </div>
       <h2>শাড়ি কালেকশন ০৭</h2>
-      <div class="price">৯৯৯ টাকা (২টি ১,৮৯৯ টাকা)</div>
-      <a class="btn" href="https://wa.me/8801700000000?text=আমি%20গ্লোবাল%20ফ্যাশন%20বিডি%20থেকে%20শাড়ি%20০৭%20অর্ডার%20করতে%20চাই">WhatsApp-এ অর্ডার করুন</a>
+      <div class="blouse-note">✓ কমপ্লিট রেডি ব্লাউজসহ</div>
+      <div class="price-box">
+        <span class="old-price">৳1,537</span>
+        <span class="new-price">৳999</span>
+      </div>
+      <div class="combo-note">২টি ৳1,899 | ৩টি ৳2,899</div>
+      <button type="button" class="btn" onclick="selectSareeAndScroll('শাড়ি কালেকশন ০৭')">এই শাড়ি সিলেক্ট করুন</button>
     </div>
 
     <div class="card">
-      <img src="saree8.jpg" alt="শাড়ি কালেকশন ০৮" />
+      <div class="img-wrap">
+        <span class="badge">৩৫% ছাড়</span>
+        <img src="saree8.jpg" alt="শাড়ি কালেকশন ০৮" />
+      </div>
       <h2>শাড়ি কালেকশন ০৮</h2>
-      <div class="price">৯৯৯ টাকা (২টি ১,৮৯৯ টাকা)</div>
-      <a class="btn" href="https://wa.me/8801700000000?text=আমি%20গ্লোবাল%20ফ্যাশন%20বিডি%20থেকে%20শাড়ি%20০৮%20অর্ডার%20করতে%20চাই">WhatsApp-এ অর্ডার করুন</a>
+      <div class="blouse-note">✓ কমপ্লিট রেডি ব্লাউজসহ</div>
+      <div class="price-box">
+        <span class="old-price">৳1,537</span>
+        <span class="new-price">৳999</span>
+      </div>
+      <div class="combo-note">২টি ৳1,899 | ৩টি ৳2,899</div>
+      <button type="button" class="btn" onclick="selectSareeAndScroll('শাড়ি কালেকশন ০৮')">এই শাড়ি সিলেক্ট করুন</button>
     </div>
 
     <div class="card">
-      <img src="saree9.jpg" alt="শাড়ি কালেকশন ০৯" />
+      <div class="img-wrap">
+        <span class="badge">৩৫% ছাড়</span>
+        <img src="saree9.jpg" alt="শাড়ি কালেকশন ০৯" />
+      </div>
       <h2>শাড়ি কালেকশন ০৯</h2>
-      <div class="price">৯৯৯ টাকা (২টি ১,৮৯৯ টাকা)</div>
-      <a class="btn" href="https://wa.me/8801700000000?text=আমি%20গ্লোবাল%20ফ্যাশন%20বিডি%20থেকে%20শাড়ি%20০৯%20অর্ডার%20করতে%20চাই">WhatsApp-এ অর্ডার করুন</a>
+      <div class="blouse-note">✓ কমপ্লিট রেডি ব্লাউজসহ</div>
+      <div class="price-box">
+        <span class="old-price">৳1,537</span>
+        <span class="new-price">৳999</span>
+      </div>
+      <div class="combo-note">২টি ৳1,899 | ৩টি ৳2,899</div>
+      <button type="button" class="btn" onclick="selectSareeAndScroll('শাড়ি কালেকশন ০৯')">এই শাড়ি সিলেক্ট করুন</button>
     </div>
   </main>
 
+  <section class="order-section" id="orderFormSection">
+    <div class="order-box">
+      <h2>ডেলিভারি ও অর্ডার কনফার্মেশন ফর্ম</h2>
+      <div class="order-sub">
+        প্রতিটি শাড়ির সাথে কমপ্লিট রেডি ব্লাউজ আপনার মাপ অনুযায়ী ফিটিং করে দেওয়া হবে। কুরিয়ার বুকিং নিশ্চিত করতে নিচের ডেলিভারি চার্জ অগ্রিম সেন্ড মানি করে ফর্ম পূরণ করুন।
+      </div>
+
+      <div class="bkash-alert">
+        <strong>অর্ডার বুকিং ও অগ্রিম ডেলিভারি চার্জ নিয়ম:</strong><br />
+        আপনার শাড়ি ও ব্লাউজ ফিটিংসহ কুরিয়ার বুকিং নিশ্চিত করতে নির্ধারিত ডেলিভারি চার্জ অগ্রিম সেন্ড মানি করা আবশ্যক। অগ্রিম চার্জ যাচাইয়ের পর অর্ডার কনফার্ম করে কুরিয়ার স্লিপসহ বুকিং মেমো পাঠানো হবে:<br />
+        বিকাশ সেন্ড মানি নম্বর: <span class="bkash-num">01351516231</span>
+      </div>
+
+      <form id="sareeOrderForm" onsubmit="sendOrderToWhatsApp(event)">
+        <div class="form-group">
+          <label for="sareeQty">কয়টি শাড়ি অর্ডার করতে চাচ্ছেন?</label>
+          <select id="sareeQty" class="form-control" onchange="updatePriceSummary()">
+            <option value="1">১টি শাড়ি — ৳999 (ডেলিভারি চার্জ ৳150)</option>
+            <option value="2">২টি শাড়ি — ৳1,899 (ডেলিভারি চার্জ ৳300)</option>
+            <option value="3">৩টি শাড়ি — ৳2,899 (ডেলিভারি চার্জ ৳400)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="sareeName">সিলেক্ট করা শাড়ি / ডিজাইন</label>
+          <input type="text" id="sareeName" class="form-control" value="শাড়ি কালেকশন ০১" required />
+        </div>
+
+        <div class="form-group">
+          <label>শাড়ির কালার সিলেক্ট করুন (টিক চিহ্ন দিন)</label>
+          <div class="check-grid">
+            <label class="check-item"><input type="checkbox" name="sareeColor" value="রেড / মেরুন" /> রেড / মেরুন</label>
+            <label class="check-item"><input type="checkbox" name="sareeColor" value="গ্রিন / সবুজ" /> গ্রিন / সবুজ</label>
+            <label class="check-item"><input type="checkbox" name="sareeColor" value="ব্লু / নীল" /> ব্লু / নীল</label>
+            <label class="check-item"><input type="checkbox" name="sareeColor" value="প্যাস্টেল কালার" /> প্যাস্টেল কালার</label>
+            <label class="check-item"><input type="checkbox" name="sareeColor" value="গোল্ডেন / মিক্সড" /> গোল্ডেন / মিক্সড</label>
+            <label class="check-item"><input type="checkbox" name="sareeColor" value="ছবির মতো হুবহু" checked /> ছবির মতো হুবহু</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>ব্লাউজ হাতার ক্যাটাগরি সিলেক্ট করুন (টিক চিহ্ন দিন)</label>
+          <div class="check-grid">
+            <label class="check-item"><input type="checkbox" name="sleeveType" value="শর্ট হাতা" /> শর্ট হাতা</label>
+            <label class="check-item"><input type="checkbox" name="sleeveType" value="থ্রি-কোয়ার্টার / হাফ" checked /> থ্রি-কোয়ার্টার / হাফ</label>
+            <label class="check-item"><input type="checkbox" name="sleeveType" value="ফুল হাতা" /> ফুল হাতা</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="blouseSize">ব্লাউজের সাইজ / বডি মাপ লিখুন (ফিটিং অনুযায়ী তৈরি হবে)</label>
+          <input type="text" id="blouseSize" class="form-control" placeholder="যেমন: ৩৪, ৩৬, ৩৮, ৪০ বা বডি ও লম্বার মাপ" required />
+        </div>
+
+        <div class="form-group">
+          <label for="customerName">আপনার পূর্ণ নাম</label>
+          <input type="text" id="customerName" class="form-control" placeholder="আপনার নাম লিখুন" required />
+        </div>
+
+        <div class="form-group">
+          <label for="customerPhone">আপনার মোবাইল / WhatsApp নম্বর</label>
+          <input type="tel" id="customerPhone" class="form-control" placeholder="01XXXXXXXXX" required />
+        </div>
+
+        <div class="form-group">
+          <label for="customerAddress">সম্পূর্ণ ডেলিভারি ঠিকানা (থানা, জেলাসহ)</label>
+          <textarea id="customerAddress" rows="3" class="form-control" placeholder="বাড়ি/রোড, থানা, জেলা এবং কাছের পরিচিত স্থান লিখুন" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="bkashLast4">বিকাশ সেন্ড মানি (01351516231) করার পর আপনার নম্বরের শেষ ৪ ডিজিট বা TrxID</label>
+          <input type="text" id="bkashLast4" class="form-control" placeholder="যেমন: শেষ ৪ ডিজিট বা TrxID" required />
+        </div>
+
+        <div class="summary-box" id="priceSummary">
+          শাড়ির মূল্য: <strong>৳999</strong><br />
+          অগ্রিম ডেলিভারি চার্জ (বিকাশ 01351516231): <strong>৳150</strong><br />
+          সর্বমোট মূল্য: <strong>৳1,149</strong>
+        </div>
+
+        <button type="submit" class="submit-wa">WhatsApp-এ অর্ডার কনফার্ম করুন</button>
+      </form>
+    </div>
+  </section>
+
   <footer>
-    © গ্লোবাল ফ্যাশন বিডি — সর্বস্বত্ব সংরক্ষিত
+    © গ্লোবাল ফ্যাশন বিডি — সর্বস্বত্ব সংরক্ষিত<br />
+    WhatsApp / কল: 01898-697262 | বিকাশ সেন্ড মানি: 01351516231 | New Market, Dhaka, Bangladesh, 1205
   </footer>
-</body>
-        </html>
+
+  <script>
+    function selectSareeAndScroll(sareeTitle) {
+      document.getElementById('sareeName').value = sareeTitle;
+      updatePriceSummary();
+      document.getElementById('orderFormSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function getPricingByQty(qty) {
+      if (qty === 2) {
+        return { sareePrice: 1899, deliveryCharge: 300, total: 2199 };
+      }
+      if (qty === 3) {
+        return { sareePrice: 2899, deliveryCharge: 400, total: 3299 };
+      }
+      return { sareePrice: 999, deliveryCharge: 150, total: 1149 };
+    }
+
+    function updatePriceSummary() {
+      const qty = parseInt(document.getElementById('sareeQty').value, 10);
+      const p = getPricingByQty(qty);
+      document.getElementById('priceSummary').innerHTML =
+        'শাড়ির মূল্য (' + qty + 'টি — ৩৫% ছাড়ে): <strong>৳' + p.sareePrice.toLocaleString() + '</strong><br />' +
+        'অগ্রিম ডেলিভারি চার্জ (বিকাশ 01351516231): <strong>৳' + p.deliveryCharge.toLocaleString() + '</strong><br />' +
+        'সর্বমোট মূল্য: <strong>৳' + p.total.toLocaleString() + '</strong>';
+    }
+
+    function getCheckedValues(name) {
+      const boxes = document.querySelectorAll('input[name="' + name + '"]:checked');
+      const vals = [];
+      boxes.forEach(function (b) {
+        vals.push(b.value);
+      });
+      return vals.length ? vals.join(', ') : 'সিলেক্ট করা হয়নি';
+    }
+
+    function sendOrderToWhatsApp(event) {
+      event.preventDefault();
+      const qty = parseInt(document.getElementById('sareeQty').value, 10);
+      const p = getPricingByQty(qty);
+      const sareeName = document.getElementById('sareeName').value.trim();
+      const colors = getCheckedValues('sareeColor');
+      const sleeves = getCheckedValues('sleeveType');
+      const blouseSize = document.getElementById('blouseSize').value.trim();
+      const name = document.getElementById('customerName').value.trim();
+      const phone = document.getElementById('customerPhone').value.trim();
+      const address = document.getElementById('customerAddress').value.trim();
+      const bkashInfo = document.getElementById('bkashLast4').value.trim();
+
+      const msg =
+        'নতুন শাড়ি অর্ডার — গ্লোবাল ফ্যাশন বিডি\n' +
+        '-------------------------\n' +
+        'শাড়ি: ' + sareeName + '\n' +
+        'পরিমাণ: ' + qty + 'টি
