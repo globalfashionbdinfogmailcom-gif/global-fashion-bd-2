@@ -26,36 +26,59 @@
       font-size: 14px;
       color: #e5e7eb;
     }
+    .offer-box {
+      max-width: 960px;
+      margin: 16px auto 0;
+      padding: 14px 16px;
+      background: #fff7ed;
+      border: 1px solid #fdba74;
+      border-radius: 8px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #7c2d12;
+    }
     .container {
-      max-width: 900px;
-      margin: 20px auto;
+      max-width: 960px;
+      margin: 18px auto;
       padding: 0 14px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 16px;
     }
     .card {
       background: #fff;
       border-radius: 8px;
-      padding: 16px;
+      padding: 12px;
       box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 6px;
+      background: #e5e7eb;
+      margin-bottom: 10px;
     }
     .card h2 {
-      margin: 0 0 8px;
-      font-size: 18px;
+      margin: 0 0 6px;
+      font-size: 16px;
     }
     .price {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: bold;
       color: #b91c1c;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .btn {
-      display: inline-block;
+      display: block;
+      text-align: center;
       background: #16a34a;
       color: #fff;
       text-decoration: none;
-      padding: 10px 14px;
+      padding: 10px 12px;
       border-radius: 6px;
       font-size: 14px;
     }
@@ -70,20 +93,76 @@
 <body>
   <header>
     <h1>গ্লোবাল ফ্যাশন বিডি</h1>
-    <p>এক্সক্লুসিভ শাড়ি ও ফ্যাশন কালেকশন</p>
+    <p>এক্সক্লুসিভ শাড়ি কালেকশন</p>
   </header>
+
+  <div class="offer-box">
+    <strong>অফার:</strong> ১টি শাড়ি ৯৯৯ টাকা | ২টি নিলে ১,৮৯৯ টাকা।<br />
+    সারা বাংলাদেশে ২৪–৪৮ ঘণ্টার মধ্যে হোম ডেলিভারি। ডেলিভারি চার্জ ১৫০ টাকা (অগ্রিম প্রদান করে অর্ডার কনফার্ম করতে হবে)।
+  </div>
 
   <main class="container">
     <div class="card">
-      <h2>প্রিমিয়াম শাড়ি কালেকশন ০১</h2>
-      <div class="price">মূল্য: ১,৮৫০ টাকা</div>
-      <a class="btn" href="https://wa.me/8801700000000?text=আমি%20গ্লোবাল%20ফ্যাশন%20বিডি%20থেকে%20প্রিমিয়াম%20শাড়ি%20০১%20অর্ডার%20করতে%20চাই">WhatsApp-এ অর্ডার করুন</a>
+      <img src="saree1.jpg" alt="শাড়ি কালেকশন ০১" />
+      <h2>শাড়ি কালেকশন ০১</h2>
+      <div class="price">৯৯৯ টাকা (২টি ১,৮৯৯ টাকা)</div>
+      <a class="btn" href="https://wa.me/8801700000000?text=আমি%20গ্লোবাল%20ফ্যাশন%20বিডি%20থেকে%20শাড়ি%20০১%20অর্ডার%20করতে%20চাই">WhatsApp-এ অর্ডার করুন</a>
     </div>
 
     <div class="card">
-      <h2>প্রিমিয়াম শাড়ি কালেকশন ০২</h2>
-      <div class="price">মূল্য: ২,২৫০ টাকা</div>
-      <a class="btn" href="https://wa.me/8801700000000?text=আমি%20গ্লোবাল%20ফ্যাশন%20বিডি%20থেকে%20প্রিমিয়াম%20শাড়ি%20০২%20অর্ডার%20করতে%20চাই">WhatsApp-এ অর্ডার করুন</a>
+      <img src="saree2.jpg" alt="শাড়ি কালেকশন ০২" />
+      <h2>শাড়ি কালেকশন ০২</h2>
+      <div class="price">৯৯৯ টাকা (২টি ১,৮৯৯ টাকা)</div>
+      <a class="btn" href="https://wa.me/8801700000000?text=আমি%20গ্লোবাল%20ফ্যাশন%20বিডি%20থেকে%20শাড়ি%20০২%20অর্ডার%20করতে%20চাই">WhatsApp-এ অর্ডার করুন</a>
+    </div>
+
+    <div class="card">
+      <img src="saree3.jpg" alt="শাড়ি কালেকশন ০৩" />
+      <h2>শাড়ি কালেকশন ০৩</h2>
+      <div class="price">৯৯৯ টাকা (২টি ১,৮৯৯ টাকা)</div>
+      <a class="btn" href="https://wa.me/8801700000000?text=আমি%20গ্লোবাল%20ফ্যাশন%20বিডি%20থেকে%20শাড়ি%20০৩%20অর্ডার%20করতে%20চাই">WhatsApp-এ অর্ডার করুন</a>
+    </div>
+
+    <div class="card">
+      <img src="saree4.jpg" alt="শাড়ি কালেকশন ০৪" />
+      <h2>শাড়ি কালেকশন ০৪</h2>
+      <div class="price">৯৯৯ টাকা (২টি ১,৮৯৯ টাকা)</div>
+      <a class="btn" href="https://wa.me/8801700000000?text=আমি%20গ্লোবাল%20ফ্যাশন%20বিডি%20থেকে%20শাড়ি%20০৪%20অর্ডার%20করতে%20চাই">WhatsApp-এ অর্ডার করুন</a>
+    </div>
+
+    <div class="card">
+      <img src="saree5.jpg" alt="শাড়ি কালেকশন ০৫" />
+      <h2>শাড়ি কালেকশন ০৫</h2>
+      <div class="price">৯৯৯ টাকা (২টি ১,৮৯৯ টাকা)</div>
+      <a class="btn" href="https://wa.me/8801700000000?text=আমি%20গ্লোবাল%20ফ্যাশন%20বিডি%20থেকে%20শাড়ি%20০৫%20অর্ডার%20করতে%20চাই">WhatsApp-এ অর্ডার করুন</a>
+    </div>
+
+    <div class="card">
+      <img src="saree6.jpg" alt="শাড়ি কালেকশন ০৬" />
+      <h2>শাড়ি কালেকশন ০৬</h2>
+      <div class="price">৯৯৯ টাকা (২টি ১,৮৯৯ টাকা)</div>
+      <a class="btn" href="https://wa.me/8801700000000?text=আমি%20গ্লোবাল%20ফ্যাশন%20বিডি%20থেকে%20শাড়ি%20০৬%20অর্ডার%20করতে%20চাই">WhatsApp-এ অর্ডার করুন</a>
+    </div>
+
+    <div class="card">
+      <img src="saree7.jpg" alt="শাড়ি কালেকশন ০৭" />
+      <h2>শাড়ি কালেকশন ০৭</h2>
+      <div class="price">৯৯৯ টাকা (২টি ১,৮৯৯ টাকা)</div>
+      <a class="btn" href="https://wa.me/8801700000000?text=আমি%20গ্লোবাল%20ফ্যাশন%20বিডি%20থেকে%20শাড়ি%20০৭%20অর্ডার%20করতে%20চাই">WhatsApp-এ অর্ডার করুন</a>
+    </div>
+
+    <div class="card">
+      <img src="saree8.jpg" alt="শাড়ি কালেকশন ০৮" />
+      <h2>শাড়ি কালেকশন ০৮</h2>
+      <div class="price">৯৯৯ টাকা (২টি ১,৮৯৯ টাকা)</div>
+      <a class="btn" href="https://wa.me/8801700000000?text=আমি%20গ্লোবাল%20ফ্যাশন%20বিডি%20থেকে%20শাড়ি%20০৮%20অর্ডার%20করতে%20চাই">WhatsApp-এ অর্ডার করুন</a>
+    </div>
+
+    <div class="card">
+      <img src="saree9.jpg" alt="শাড়ি কালেকশন ০৯" />
+      <h2>শাড়ি কালেকশন ০৯</h2>
+      <div class="price">৯৯৯ টাকা (২টি ১,৮৯৯ টাকা)</div>
+      <a class="btn" href="https://wa.me/8801700000000?text=আমি%20গ্লোবাল%20ফ্যাশন%20বিডি%20থেকে%20শাড়ি%20০৯%20অর্ডার%20করতে%20চাই">WhatsApp-এ অর্ডার করুন</a>
     </div>
   </main>
 
@@ -91,4 +170,4 @@
     © গ্লোবাল ফ্যাশন বিডি — সর্বস্বত্ব সংরক্ষিত
   </footer>
 </body>
-</html>
+        </html>
