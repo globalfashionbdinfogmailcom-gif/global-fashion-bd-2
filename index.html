@@ -346,18 +346,85 @@
       font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
+    }.gfbd-header {
+      background: linear-gradient(135deg, #0b192c 0%, #16325b 55%, #1e4273 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 28px -8px rgba(11, 25, 44, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .gfbd-logo-box {
+      width: 58px;
+      height: 58px;
+      min-width: 58px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .gfbd-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gfbd-brand-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .gfbd-badge {
+      display: inline-block;
+      background: rgba(250, 204, 21, 0.16);
+      color: #fde047;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      letter-spacing: 0.3px;
+    }
+
+    .gfbd-title {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .gfbd-subtitle {
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: #fde68a;
+      font-weight: 500;
     }
   </style>
 </head>
 <body>
   <div class="app-shell">
-    <div class="top-bar">
-      <span class="top-badge">OFFICIAL COLLECTION</span>
-      <h1>গ্লোবাল ফ্যাশন বিডি</h1>
-      <p>প্রিমিয়াম শাড়ি কালেকশন — সরাসরি অর্ডার ও দ্রুত ডেলিভারি</p>
-    </div>
-
-    <div class="policy-card">
+    <header class="gfbd-header">
+      <div class="gfbd-logo-box">
+        <img src="logo.png" alt="লোগো">
+      </div>
+      <div class="gfbd-brand-text">
+        <span class="gfbd-badge">OFFICIAL COLLECTION</span>
+        <div class="gfbd-title">গ্লোবাল ফ্যাশন বিডি</div>
+        <div class="gfbd-subtitle">প্রিমিয়াম কালেকশন — সরাসরি অর্ডার ও দ্রুত ডেলিভারি</div>
+      </div>
+    </header>
       <div class="policy-head">
         <div class="policy-title">অর্ডার ও ডেলিভারি শর্তাবলি</div>
         <span class="policy-tag">৩৫% ছাড় অফার</span>
