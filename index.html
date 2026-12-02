@@ -5,623 +5,572 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>গ্লোবাল ফ্যাশন বিডি — এক্সক্লুসিভ শাড়ি কালেকশন</title>
   <style>
-    * {
-      box-sizing: border-box;
-    }
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      margin: 0;
-      font-family: 'Segoe UI', Arial, sans-serif;
-      background: #f3f4f6;
-      color: #111827;
+      background: #eef2f6;
+      color: #0f172a;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
+      padding: 12px 10px 36px;
+      line-height: 1.5;
+    }
+    .app-shell {
+      max-width: 540px;
+      margin: 0 auto;
     }
     .top-bar {
-      background: #991b1b;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
       color: #ffffff;
-      text-align: center;
-      padding: 9px 12px;
-      font-size: 13px;
+      border-radius: 16px;
+      padding: 18px 16px;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.22);
+      margin-bottom: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .top-badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      font-size: 11px;
       font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      letter-spacing: 0.3px;
     }
-    header {
-      background: linear-gradient(135deg, #111827, #1f2937);
-      color: #ffffff;
-      padding: 22px 16px;
-      text-align: center;
+    .top-bar h1 {
+      font-size: 21px;
+      font-weight: 800;
+      margin-bottom: 4px;
     }
-    header h1 {
-      margin: 0 0 6px;
-      font-size: 26px;
-      letter-spacing: 0.2px;
+    .top-bar p {
+      font-size: 13px;
+      color: #cbd5e1;
     }
-    header p {
-      margin: 0;
-      font-size: 14px;
-      color: #e5e7eb;
-    }
-    .offer-section, .showcase-section, .order-section {
-      max-width: 920px;
-      margin: 18px auto;
-      padding: 0 14px;
-    }
-    .offer-card, .showcase-box, .order-box {
+    .policy-card {
       background: #ffffff;
       border-radius: 14px;
-      padding: 18px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
-      border: 1px solid #e5e7eb;
+      padding: 14px 15px;
+      margin-bottom: 12px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
     }
-    .offer-card {
-      border-left: 5px solid #dc2626;
+    .policy-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #cbd5e1;
     }
-    .offer-title {
-      font-size: 16px;
-      font-weight: 700;
+    .policy-title {
+      font-size: 14px;
+      font-weight: 800;
       color: #b91c1c;
-      margin-bottom: 10px;
     }
-    .offer-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 10px;
-      font-size: 13.5px;
-      line-height: 1.6;
-      color: #374151;
-    }
-    .offer-pill {
+    .policy-tag {
+      font-size: 11px;
+      font-weight: 700;
       background: #fef2f2;
-      border: 1px solid #fecaca;
-      border-radius: 8px;
-      padding: 10px 12px;
+      color: #dc2626;
+      padding: 2px 8px;
+      border-radius: 6px;
     }
-    .offer-pill strong {
-      color: #991b1b;
+    .policy-list {
+      font-size: 12.5px;
+      color: #1e293b;
+    }
+    .policy-item {
+      margin-bottom: 8px;
+    }
+    .policy-item:last-child {
+      margin-bottom: 0;
+    }
+    .policy-item strong {
+      color: #0f172a;
       display: block;
-      margin-bottom: 3px;
+      margin-bottom: 1px;
     }
-
-    /* Main Stage + Thumbnail Strip */
-    .stage-wrap {
+    .showcase-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 14px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+    }
+    .slider-box {
       position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
       border-radius: 12px;
       overflow: hidden;
-      background: #111827;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
       touch-action: pan-y;
     }
-    .badge {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      z-index: 2;
-      background: #dc2626;
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 6px;
-    }
-    .counter-badge {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      z-index: 2;
-      background: rgba(17, 24, 39, 0.8);
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 6px;
-    }
-    .stage-wrap img {
+    .slider-box img {
       width: 100%;
-      height: 360px;
+      height: 100%;
       object-fit: cover;
       display: block;
       user-select: none;
-      cursor: pointer;
+    }
+    .pill-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(6px);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .pill-counter {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(6px);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
     }
     .nav-arrow {
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      z-index: 2;
-      background: rgba(17, 24, 39, 0.7);
-      color: #ffffff;
-      border: none;
       width: 38px;
       height: 38px;
       border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(15, 23, 42, 0.65);
+      color: #ffffff;
       font-size: 20px;
-      line-height: 1;
+      font-weight: bold;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .nav-prev { left: 10px; }
     .nav-next { right: 10px; }
-
-    .thumb-hint {
-      font-size: 12.5px;
-      color: #4b5563;
-      margin: 10px 0 8px;
+    .hint-bar {
       text-align: center;
-      line-height: 1.5;
-    }
-    .thumb-strip {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      scroll-behavior: smooth;
-    }
-    .thumb-item {
-      flex: 0 0 68px;
-      height: 68px;
+      font-size: 11.5px;
+      color: #64748b;
+      margin: 9px 0 10px;
+      background: #f8fafc;
+      padding: 6px 10px;
       border-radius: 8px;
-      overflow: hidden;
+      border: 1px solid #f1f5f9;
+    }
+    .thumbs-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .thumb-btn {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 8px;
       border: 2px solid transparent;
-      padding: 0;
-      background: #e5e7eb;
       cursor: pointer;
+      background: #f1f5f9;
       transition: transform 0.15s ease, border-color 0.15s ease;
     }
-    .thumb-item.active {
-      border-color: #dc2626;
+    .thumb-btn.active {
+      border-color: #059669;
       transform: scale(1.03);
+      box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.2);
     }
-    .thumb-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+    .product-meta {
+      padding: 2px 2px 4px;
     }
-
-    .details-panel {
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid #e5e7eb;
+    .product-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 4px;
     }
-    .details-panel h2 {
-      margin: 0 0 6px;
-      font-size: 20px;
-      color: #111827;
-    }
-    .blouse-note {
+    .product-sub {
       font-size: 13px;
-      color: #0f766e;
-      font-weight: 700;
+      color: #334155;
       margin-bottom: 8px;
     }
     .price-box {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       gap: 10px;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
     .old-price {
-      font-size: 15px;
+      font-size: 14px;
       color: #dc2626;
       text-decoration: line-through;
-      text-decoration-thickness: 2px;
-      font-weight: 700;
+      font-weight: 600;
     }
     .new-price {
       font-size: 21px;
+      color: #047857;
       font-weight: 800;
-      color: #0f766e;
     }
-    .combo-note {
-      font-size: 13px;
-      color: #4b5563;
-      margin-bottom: 14px;
-      line-height: 1.55;
+    .offer-note {
+      font-size: 12.5px;
+      color: #1e293b;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      padding: 8px 10px;
+      border-radius: 10px;
+      margin-bottom: 12px;
     }
-    .action-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 10px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      background: #16a34a;
-      color: #ffffff;
-      text-decoration: none;
-      padding: 11px 12px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 700;
-      border: none;
-      cursor: pointer;
-    }
-    .btn:hover { background: #15803d; }
-    .btn-wa {
-      background: #0d9488;
-    }
-    .btn-wa:hover { background: #0f766e; }
-    .btn-full {
-      background: #1f2937;
-    }
-    .btn-full:hover { background: #111827; }
-
-    /* Fullscreen Modal */
-    .full-modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 999;
-      background: rgba(0, 0, 0, 0.94);
+    .action-stack {
+      display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      padding: 14px;
-      color: #ffffff;
+      gap: 8px;
     }
-    .full-modal.open {
-      display: flex;
-    }
-    .full-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-    .close-full {
-      background: #dc2626;
-      color: #ffffff;
+    .ui-btn {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 11px;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
       border: none;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 700;
       cursor: pointer;
-    }
-    .full-img-box {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      margin: 10px 0;
-      touch-action: pan-y;
-    }
-    .full-img-box img {
-      max-width: 100%;
-      max-height: 70vh;
-      object-fit: contain;
-      border-radius: 8px;
-      user-select: none;
-    }
-    .full-bottom {
-      background: rgba(31, 41, 55, 0.94);
-      padding: 12px;
-      border-radius: 10px;
-    }
-
-    /* Order Form */
-    .order-box h2 {
-      margin: 0 0 6px;
-      font-size: 20px;
-    }
-    .order-sub {
-      font-size: 13px;
-      color: #4b5563;
-      margin-bottom: 14px;
-      line-height: 1.6;
-    }
-    .bkash-alert {
-      background: #fff1f2;
-      border: 1.5px solid #e11d48;
-      border-radius: 10px;
-      padding: 14px;
-      margin-bottom: 16px;
-      color: #881337;
-      font-size: 13.5px;
-      line-height: 1.65;
-    }
-    .bkash-num {
-      font-size: 16px;
-      font-weight: 800;
-      color: #be123c;
-    }
-    .form-group {
-      margin-bottom: 14px;
-    }
-    .form-group label {
       display: block;
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 6px;
-      color: #1f2937;
+      transition: transform 0.12s ease, opacity 0.15s ease;
     }
-    .form-control {
+    .ui-btn:active {
+      transform: scale(0.99);
+    }
+    .btn-primary-green {
+      background: #059669;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+    }
+    .btn-wa-teal {
+      background: #0d9488;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.22);
+    }
+    .btn-dark-slate {
+      background: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+    }
+    .form-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 16px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+    }
+    .form-card h2 {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: #0f172a;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .input-group {
+      margin-bottom: 11px;
+    }
+    .input-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+    .input-group input,
+    .input-group textarea,
+    .input-group select {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 14px;
-      font-family: inherit;
+      border-radius: 10px;
+      font-size: 13.5px;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .input-group input:focus,
+    .input-group textarea:focus,
+    .input-group select:focus {
+      outline: none;
+      border-color: #059669;
       background: #ffffff;
     }
-    .check-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 8px;
-    }
-    .check-item {
-      display: flex;
+    .lightbox-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.92);
+      backdrop-filter: blur(4px);
+      z-index: 9999;
       align-items: center;
-      gap: 7px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      padding: 8px 10px;
-      border-radius: 8px;
-      font-size: 13px;
-      cursor: pointer;
+      justify-content: center;
+      flex-direction: column;
+      padding: 16px;
     }
-    .check-item input {
-      accent-color: #16a34a;
-      width: 16px;
-      height: 16px;
+    .lightbox-overlay.show {
+      display: flex;
     }
-    .summary-box {
-      background: #f0fdf4;
-      border: 1px solid #86efac;
-      border-radius: 10px;
-      padding: 14px;
-      margin: 16px 0;
-      font-size: 14px;
-      line-height: 1.75;
-      color: #14532d;
+    .lightbox-overlay img {
+      max-width: 100%;
+      max-height: 76vh;
+      border-radius: 12px;
+      object-fit: contain;
     }
-    .submit-wa {
-      width: 100%;
-      background: #16a34a;
+    .lightbox-caption {
+      color: #f8fafc;
+      font-size: 13.5px;
+      margin-top: 10px;
+      text-align: center;
+    }
+    .lightbox-close {
+      margin-top: 12px;
+      background: #ef4444;
       color: #ffffff;
       border: none;
-      padding: 13px 16px;
+      padding: 9px 20px;
       border-radius: 9px;
-      font-size: 15px;
-      font-weight: 800;
+      font-size: 13.5px;
+      font-weight: 700;
       cursor: pointer;
-    }
-    .submit-wa:hover { background: #15803d; }
-    footer {
-      background: #111827;
-      color: #d1d5db;
-      text-align: center;
-      padding: 20px 14px;
-      font-size: 13px;
-      margin-top: 28px;
-      line-height: 1.75;
     }
   </style>
 </head>
 <body>
-  <div class="top-bar">
-    ৩৫% ডিসকাউন্ট অফার | ১টি ৳999 | ২টি ৳1,899 | ৩টি ৳2,899 | সারা দেশে ২৪–৪৮ ঘণ্টায় হোম ডেলিভারি
-  </div>
+  <div class="app-shell">
+    <div class="top-bar">
+      <span class="top-badge">OFFICIAL COLLECTION</span>
+      <h1>গ্লোবাল ফ্যাশন বিডি</h1>
+      <p>প্রিমিয়াম শাড়ি কালেকশন — সরাসরি অর্ডার ও দ্রুত ডেলিভারি</p>
+    </div>
 
-  <header>
-    <h1>গ্লোবাল ফ্যাশন বিডি</h1>
-    <p>সরাসরি ইমপোর্ট করা প্রিমিয়াম শাড়ি — প্রতিটি শাড়ির সাথে কমপ্লিট রেডি ব্লাউজ ফিটিংসহ</p>
-  </header>
-
-  <section class="offer-section">
-    <div class="offer-card">
-      <div class="offer-title">বিশেষ ৩৫% ডিসকাউন্ট অফার ও অর্ডার নীতিমালা</div>
-      <div class="offer-grid">
-        <div class="offer-pill">
-          <strong>৩৫% ছাড় ও কম্বো মূল্য</strong>
-          রেগুলার প্রাইস ৳1,537 থেকে ৩৫% ছাড়ে ১টি শাড়ি ৳999 | ২টি একত্রে ৳1,899 | ৩টি একত্রে ৳2,899
+    <div class="policy-card">
+      <div class="policy-head">
+        <div class="policy-title">অর্ডার ও ডেলিভারি শর্তাবলি</div>
+        <span class="policy-tag">৩৫% ছাড় অফার</span>
+      </div>
+      <div class="policy-list">
+        <div class="policy-item">
+          <strong>১. ৩৫% ডিসকাউন্ট অফার:</strong>
+          কাস্টমারের সুবিধার্থে সব শাড়িতে ৩৫% ছাড় রাখা হয়েছে।
         </div>
-        <div class="offer-pill">
-          <strong>অগ্রিম ডেলিভারি চার্জ (সিরিয়াস কাস্টমার যাচাই)</strong>
-          ১টিতে ৳150 | ২টিতে ৳300 | ৩টিতে ৳400 — বুকিং লক করতে বিকাশ সেন্ড মানি (01351516231) পাঠাতে হবে
+        <div class="policy-item">
+          <strong>২. অগ্রিম ডেলিভারি চার্জ প্রযোজ্য:</strong>
+          ডেলিভারি চার্জ আগে বিকাশ সেন্ড মানি করতে হবে (১টিতে ১৫০ টাকা, ২টিতে ৩০০ টাকা, ৩টিতে ৪০০ টাকা)।
         </div>
-        <div class="offer-pill">
-          <strong>কমপ্লিট ব্লাউজ ও কুরিয়ার মেমো</strong>
-          প্রতি শাড়ির সাথে রেডি ব্লাউজ সাইজ অনুযায়ী ফিটিং করে দেওয়া হয়; পার্সেল চেক সুবিধা ও কুরিয়ার স্লিপসহ বুকিং মেমো পাঠানো হয়
+        <div class="policy-item">
+          <strong>৩. ফরওয়ার্ডিং ও ডেলিভারি সময়:</strong>
+          অগ্রিম পেমেন্ট পাওয়ার পর ২ দিনের মধ্যে কুরিয়ারে বুকিং করা হবে এবং সাধারণত ৩–৫ দিনের মধ্যে ডেলিভারি সম্পন্ন হবে।
+        </div>
+        <div class="policy-item">
+          <strong>৪. বিকাশ সেন্ড মানি নম্বর:</strong>
+          01351516231 (অগ্রিম ডেলিভারি চার্জ পাঠানোর পর WhatsApp-এ নিশ্চিত করুন)।
         </div>
       </div>
     </div>
-  </section>
 
-  <section class="showcase-section">
-    <div class="showcase-box">
-      <div class="stage-wrap" id="swipeStage">
-        <span class="badge">৩৫% ছাড়</span>
-        <span class="counter-badge" id="photoCounter">১ / ২০</span>
-        <button type="button" class="nav-arrow nav-prev" onclick="prevSaree()" aria-label="আগের ছবি">‹</button>
-        <img id="mainSareeImg" src="saree1.jpg" alt="শাড়ি কালেকশন ০১" onclick="openFullDisplay()" />
-        <button type="button" class="nav-arrow nav-next" onclick="nextSaree()" aria-label="পরের ছবি">›</button>
+    <div class="showcase-card">
+      <div class="slider-box" id="sliderBox">
+        <img id="mainImage" src="saree1.jpg" alt="শাড়ি কালেকশন ০১" />
+        <span class="pill-badge">৩৫% ছাড়</span>
+        <span class="pill-counter" id="slideCounter">০১ / ২০</span>
+        <button type="button" class="nav-arrow nav-prev" onclick="prevSlide()" aria-label="আগের ছবি">&#8249;</button>
+        <button type="button" class="nav-arrow nav-next" onclick="nextSlide()" aria-label="পরের ছবি">&#8250;</button>
       </div>
 
-      <div class="thumb-hint">নিচের ছোট ছবিতে চাপ দিন বা বড় ছবিতে আঙুল দিয়ে ঠেলে/স্লাইড করে ছবি পাল্টান — ফুল ডিসপ্লে দেখতে ছবিতে চাপ দিন</div>
-      <div class="thumb-strip" id="thumbStrip"></div>
+      <div class="hint-bar">
+        নিচের ছোট ছবিতে চাপ দিন বা বড় ছবিতে আঙুল দিয়ে ঠেলে/স্লাইড করে ছবি পাল্টান — বড় করে দেখতে নিচের বাটনে চাপ দিন
+      </div>
 
-      <div class="details-panel">
-        <h2 id="activeSareeTitle">শাড়ি কালেকশন ০১</h2>
-        <div class="blouse-note">✓ কমপ্লিট রেডি ব্লাউজসহ (সাইজ অনুযায়ী ফিটিং)</div>
+      <div class="thumbs-grid" id="thumbsBox"></div>
+
+      <div class="product-meta">
+        <div class="product-title" id="prodTitle">শাড়ি কালেকশন ০১</div>
+        <div class="product-sub">✓ কমপ্লিট রেডি ব্লাউজসহ (সাইজ অনুযায়ী ফিটিং)</div>
         <div class="price-box">
-          <span class="old-price">৳1,537</span>
-          <span class="new-price">৳999</span>
+          <span class="old-price">৳১,৫৩৭</span>
+          <span class="new-price">৳৯৯৯</span>
         </div>
-        <div class="combo-note">১টি ৳999 | ২টি ৳1,899 | ৩টি ৳2,899 — অগ্রিম ডেলিভারি চার্জ: ১টিতে ৳150, ২টিতে ৳300, ৩টিতে ৳400 (বিকাশ 01351516231)</div>
-
-        <div class="action-row">
-          <button type="button" class="btn" onclick="selectCurrentAndScroll()">অর্ডার সিলেক্ট করুন</button>
-          <a id="directWaLink" class="btn btn-wa" href="https://wa.me/8801898697262?text=আমি%20শাড়ি%20কালেকশন%20০১%20অর্ডার%20করতে%20চাই" target="_blank">WhatsApp: 01898697262</a>
-          <button type="button" class="btn btn-full" onclick="openFullDisplay()">ফুল ডিসপ্লে দেখুন</button>
+        <div class="offer-note">
+          ১টি ৳৯৯৯ | ২টি ৳১,৮৯৯ | ৩টি ৳২,৮৯৯ — অগ্রিম ডেলিভারি চার্জ: ১টিতে ৳১৫০, ২টিতে ৳৩০০, ৩টিতে ৳৪০০ (বিকাশ 01351516231)
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- Full Display Modal -->
-  <div class="full-modal" id="fullModal">
-    <div class="full-top">
-      <strong id="fullCounter">১ / ২০</strong>
-      <button type="button" class="close-full" onclick="closeFullDisplay()">বন্ধ করুন ✕</button>
-    </div>
-    <div class="full-img-box" id="fullSwipeBox">
-      <img id="fullSareeImg" src="saree1.jpg" alt="ফুল ডিসপ্লে শাড়ি" />
-    </div>
-    <div class="full-bottom">
-      <div id="fullSareeTitle" style="font-size:18px;font-weight:800;margin-bottom:4px;">শাড়ি কালেকশন ০১</div>
-      <div style="font-size:14px;margin-bottom:10px;">
-        <span class="old-price" style="color:#fca5a5;">৳1,537</span>
-        <strong style="color:#4ade80;font-size:18px;margin-left:8px;">৳999</strong>
-        <span style="color:#e5e7eb;font-size:12px;margin-left:8px;">(২টি ৳1,899 | ৩টি ৳2,899 | রেডি ব্লাউজসহ)</span>
-      </div>
-      <div class="action-row">
-        <button type="button" class="btn" onclick="closeFullDisplay(); selectCurrentAndScroll();">অর্ডার সিলেক্ট করুন</button>
-        <a id="fullWaLink" class="btn btn-wa" href="https://wa.me/8801898697262?text=আমি%20শাড়ি%20কালেকশন%20০১%20অর্ডার%20করতে%20চাই" target="_blank">WhatsApp: 01898697262</a>
-        <button type="button" class="btn btn-full" onclick="nextSaree()">পরের ছবি ›</button>
+      <div class="action-stack">
+        <button type="button" class="ui-btn btn-primary-green" onclick="selectOrder()">অর্ডার করুন</button>
+        <a id="waLink" class="ui-btn btn-wa-teal" href="https://wa.me/8801898697262" target="_blank" rel="noopener">WhatsApp-এ অর্ডার করুন</a>
+        <button type="button" class="ui-btn btn-dark-slate" onclick="openFullView()">ফুল ছবি দেখুন</button>
       </div>
     </div>
-  </div>
 
-  <section class="order-section" id="orderFormSection">
-    <div class="order-box">
-      <h2>ডেলিভারি ও অর্ডার কনফার্মেশন ফর্ম</h2>
-      <div class="order-sub">
-        প্রতিটি শাড়ির সাথে কমপ্লিট রেডি ব্লাউজ আপনার মাপ অনুযায়ী ফিটিং করে দেওয়া হবে। সিরিয়াস কাস্টমার যাচাই ও কুরিয়ার বুকিং নিশ্চিত করতে নির্ধারিত ডেলিভারি চার্জ অগ্রিম সেন্ড মানি করে ফর্ম পূরণ করুন।
-      </div>
-
-      <div class="bkash-alert">
-        <strong>অর্ডার বুকিং ও অগ্রিম ডেলিভারি চার্জ নিয়ম:</strong><br />
-        সিরিয়াস কাস্টমার যাচাই এবং শাড়ি ও ব্লাউজ ফিটিংসহ কুরিয়ার বুকিং নিশ্চিত করতে নির্ধারিত ডেলিভারি চার্জ অগ্রিম সেন্ড মানি করা আবশ্যক। অগ্রিম চার্জ যাচাইয়ের পর অর্ডার কনফার্ম করে কুরিয়ার স্লিপসহ বুকিং মেমো পাঠানো হবে:<br />
-        বিকাশ সেন্ড মানি নম্বর: <span class="bkash-num">01351516231</span>
-      </div>
-
-      <form id="sareeOrderForm" onsubmit="sendOrderToWhatsApp(event)">
-        <div class="form-group">
-          <label for="sareeQty">কয়টি শাড়ি অর্ডার করতে চাচ্ছেন?</label>
-          <select id="sareeQty" class="form-control" onchange="updatePriceSummary()">
-            <option value="1">১টি শাড়ি — ৳999 (ডেলিভারি চার্জ ৳150)</option>
-            <option value="2">২টি শাড়ি — ৳1,899 (ডেলিভারি চার্জ ৳300)</option>
-            <option value="3">৩টি শাড়ি — ৳2,899 (ডেলিভারি চার্জ ৳400)</option>
+    <div class="form-card" id="order-form">
+      <h2>অর্ডার ফর্ম</h2>
+      <form onsubmit="sendOrderToWhatsApp(event)">
+        <div class="input-group">
+          <label for="custName">আপনার নাম</label>
+          <input id="custName" type="text" placeholder="আপনার পুরো নাম লিখুন" required />
+        </div>
+        <div class="input-group">
+          <label for="custPhone">মোবাইল নম্বর</label>
+          <input id="custPhone" type="tel" placeholder="01XXXXXXXXX" required />
+        </div>
+        <div class="input-group">
+          <label for="custAddress">সম্পূর্ণ ঠিকানা</label>
+          <textarea id="custAddress" rows="2" placeholder="গ্রাম/মহল্লা, থানা, জেলা" required></textarea>
+        </div>
+        <div class="input-group">
+          <label for="selectedItem">সিলেক্ট করা শাড়ি</label>
+          <input id="selectedItem" type="text" value="শাড়ি কালেকশন ০১" readonly />
+        </div>
+        <div class="input-group">
+          <label for="qtySelect">পরিমাণ / প্যাকেজ</label>
+          <select id="qtySelect">
+            <option value="১টি (৳৯৯৯ + ডেলিভারি চার্জ ৳১৫০)">১টি (৳৯৯৯ + ডেলিভারি চার্জ ৳১৫০)</option>
+            <option value="২টি (৳১,৮৯৯ + ডেলিভারি চার্জ ৳৩০০)">২টি (৳১,৮৯৯ + ডেলিভারি চার্জ ৳৩০০)</option>
+            <option value="৩টি (৳২,৮৯৯ + ডেলিভারি চার্জ ৳৪০০)">৩টি (৳২,৮৯৯ + ডেলিভারি চার্জ ৳৪০০)</option>
           </select>
         </div>
-
-        <div class="form-group">
-          <label for="sareeName">সিলেক্ট করা শাড়ি / ডিজাইন</label>
-          <input type="text" id="sareeName" class="form-control" value="শাড়ি কালেকশন ০১" required />
-        </div>
-
-        <div class="form-group">
-          <label>শাড়ির কালার সিলেক্ট করুন (টিক চিহ্ন দিন)</label>
-          <div class="check-grid">
-            <label class="check-item"><input type="checkbox" name="sareeColor" value="রেড / মেরুন" /> রেড / মেরুন</label>
-            <label class="check-item"><input type="checkbox" name="sareeColor" value="গ্রিন / সবুজ" /> গ্রিন / সবুজ</label>
-            <label class="check-item"><input type="checkbox" name="sareeColor" value="ব্লু / নীল" /> ব্লু / নীল</label>
-            <label class="check-item"><input type="checkbox" name="sareeColor" value="প্যাস্টেল কালার" /> প্যাস্টেল কালার</label>
-            <label class="check-item"><input type="checkbox" name="sareeColor" value="গোল্ডেন / মিক্সড" /> গোল্ডেন / মিক্সড</label>
-            <label class="check-item"><input type="checkbox" name="sareeColor" value="ছবির মতো হুবহু" checked /> ছবির মতো হুবহু</label>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label>ব্লাউজ হাতার ক্যাটাগরি সিলেক্ট করুন (টিক চিহ্ন দিন)</label>
-          <div class="check-grid">
-            <label class="check-item"><input type="checkbox" name="sleeveType" value="শর্ট হাতা" /> শর্ট হাতা</label>
-            <label class="check-item"><input type="checkbox" name="sleeveType" value="থ্রি-কোয়ার্টার / হাফ" checked /> থ্রি-কোয়ার্টার / হাফ</label>
-            <label class="check-item"><input type="checkbox" name="sleeveType" value="ফুল হাতা" /> ফুল হাতা</label>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="blouseSize">ব্লাউজের সাইজ / বডি মাপ লিখুন (ফিটিং অনুযায়ী তৈরি হবে)</label>
-          <input type="text" id="blouseSize" class="form-control" placeholder="যেমন: ৩৪, ৩৬, ৩৮, ৪০ বা বডি ও লম্বার মাপ" required />
-        </div>
-
-        <div class="form-group">
-          <label for="customerName">আপনার পূর্ণ নাম</label>
-          <input type="text" id="customerName" class="form-control" placeholder="আপনার নাম লিখুন" required />
-        </div>
-
-        <div class="form-group">
-          <label for="customerPhone">আপনার মোবাইল / WhatsApp নম্বর</label>
-          <input type="tel" id="customerPhone" class="form-control" placeholder="01XXXXXXXXX" required />
-        </div>
-
-        <div class="form-group">
-          <label for="customerAddress">সম্পূর্ণ ডেলিভারি ঠিকানা (থানা, জেলাসহ)</label>
-          <textarea id="customerAddress" rows="3" class="form-control" placeholder="বাড়ি/রোড, থানা, জেলা এবং কাছের পরিচিত স্থান লিখুন" required></textarea>
-        </div>
-
-        <div class="form-group">
-          <label for="bkashLast4">বিকাশ সেন্ড মানি (01351516231) করার পর আপনার নম্বরের শেষ ৪ ডিজিট বা TrxID</label>
-          <input type="text" id="bkashLast4" class="form-control" placeholder="যেমন: শেষ ৪ ডিজিট বা TrxID" required />
-        </div>
-
-        <div class="summary-box" id="priceSummary">
-          শাড়ির মূল্য (১টি — ৩৫% ছাড়ে): <strong>৳999</strong><br />
-          অগ্রিম ডেলিভারি চার্জ (বিকাশ 01351516231): <strong>৳150</strong><br />
-          সর্বমোট মূল্য: <strong>৳1,149</strong>
-        </div>
-
-        <button type="submit" class="submit-wa">WhatsApp-এ অর্ডার কনফার্ম করুন</button>
+        <button type="submit" class="ui-btn btn-primary-green">WhatsApp-এ অর্ডার কনফার্ম করুন</button>
       </form>
     </div>
-  </section>
+  </div>
 
-  <footer>
-    © গ্লোবাল ফ্যাশন বিডি — সর্বস্বত্ব সংরক্ষিত<br />
-    WhatsApp / কল: 01898-697262 | বিকাশ সেন্ড মানি: 01351516231 | New Market, Dhaka, Bangladesh, 1205
-  </footer>
+  <div class="lightbox-overlay" id="fullViewModal" onclick="closeFullView()">
+    <img id="modalImg" src="" alt="বড় ছবি" onclick="event.stopPropagation()" />
+    <div class="lightbox-caption" id="modalCaption"></div>
+    <button type="button" class="lightbox-close" onclick="closeFullView()">বন্ধ করুন</button>
+  </div>
 
   <script>
-    const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
-    function toBnNum(num) {
-      return String(num).replace(/\d/g, (d) => bnDigits[Number(d)]);
+    const totalSlides = 20;
+    let currentIndex = 1;
+
+    const banglaDigits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+    function toBanglaNum(num) {
+      return String(num).split("").map(ch => banglaDigits[Number(ch)] ?? ch).join("");
+    }
+    function padTwoBangla(num) {
+      return toBanglaNum(String(num).padStart(2, "0"));
     }
 
-    const sarees = Array.from({ length: 20 }, (_, i) => {
-      const num = i + 1;
-      const bnLabel = String(num).padStart(2, '0').replace(/\d/g, (d) => bnDigits[Number(d)]);
-      return {
-        src: 'saree' + num + '.jpg',
-        title: 'শাড়ি কালেকশন ' + bnLabel
-      };
-    });
+    function getCollectionLabel(index) {
+      return `শাড়ি কালেকশন ${padTwoBangla(index)}`;
+    }
 
-    let currentIndex = 0;
+    function updateWhatsAppHref(label) {
+      const text = encodeURIComponent(`আসসালামু আলাইকুম, আমি "${label}" অর্ডার করতে চাই।`);
+      document.getElementById("waLink").href = `https://wa.me/8801898697262?text=${text}`;
+    }
 
-    function renderThumbnails() {
-      const strip = document.getElementById('thumbStrip');
-      strip.innerHTML = '';
-      sarees.forEach((item, idx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'thumb-item' + (idx === currentIndex ? ' active' : '');
-        btn.setAttribute('aria-label', item.title);
-        btn.onclick = () => setActiveSaree(idx);
+    function showSlide(index) {
+      if (index < 1) index = totalSlides;
+      if (index > totalSlides) index = 1;
+      currentIndex = index;
 
-        const img = document.createElement('img');
-        img.src = item.src;
-        img.alt = item.title;
-        btn.appendChild(img);
-        strip.appendChild(btn);
+      const imgSrc = `saree${currentIndex}.jpg`;
+      const label = getCollectionLabel(currentIndex);
+
+      const mainImg = document.getElementById("mainImage");
+      mainImg.src = imgSrc;
+      mainImg.alt = label;
+
+      document.getElementById("slideCounter").textContent = `${padTwoBangla(currentIndex)} / ${padTwoBangla(totalSlides)}`;
+      document.getElementById("prodTitle").textContent = label;
+      document.getElementById("selectedItem").value = label;
+      updateWhatsAppHref(label);
+
+      const thumbs = document.querySelectorAll(".thumb-btn");
+      thumbs.forEach((btn, idx) => {
+        btn.classList.toggle("active", idx + 1 === currentIndex);
       });
     }
 
-    function setActiveSaree(index) {
-      currentIndex = (index + sarees.length) % sarees.length;
-      const item = sarees[currentIndex];
-      const countText = toBnNum(currentIndex + 1) + ' / ' + toBnNum(sarees.length);
-      const waText = encodeURIComponent('আমি ' + item.title + ' অর্ডার করতে চাই');
-      const waUrl = 'https://wa.me/8801898697262?text=' + waText;
+    function nextSlide() {
+      showSlide(currentIndex + 1);
+    }
 
-      document.getElementById('mainSareeImg').src = item.src;
-      document.getElementById('mainSareeImg').alt = item.title;
-      document.getElementById('activeSareeTitle').textContent = item.title;
-      document.getElementById('photoCounter').textContent = countText;
-      document.getElementById('directWaLink').href = waUrl;
+    function prevSlide() {
+      showSlide(currentIndex - 1);
+    }
 
-      document.getElementById('fullSareeImg').src = item.src;
-      document.getElementById('fullSareeImg').alt = item.title;
-      document.getElementById('fullSareeTitle').textContent = item.title;
-      document.getElementById('fullCounter').textContent = countText;
+    function renderThumbs() {
+      const thumbsBox = document.getElementById("thumbsBox");
+      thumbsBox.innerHTML = "";
+      for (let i = 1; i <= totalSlides; i++) {
+        const img = document.createElement("img");
+        img.src = `saree${i}.jpg`;
+        img.alt = getCollectionLabel(i);
+        img.className = "thumb-btn" + (i === currentIndex ? " active" : "");
+        img.onclick = () => showSlide(i);
+        thumbsBox.appendChild(img);
+      }
+    }
+
+    function selectOrder() {
+      const label = getCollectionLabel(currentIndex);
+      document.getElementById("selectedItem").value = label;
+      updateWhatsAppHref(label);
+      document.getElementById("order-form").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function openFullView() {
+      const label = getCollectionLabel(currentIndex);
+      document.getElementById("modalImg").src = `saree${currentIndex}.jpg`;
+      document.getElementById("modalCaption").textContent = `${label} (৩৫% ছাড় — ৳৯৯৯)`;
+      document.getElementById("fullViewModal").classList.add("show");
+    }
+
+    function closeFullView() {
+      document.getElementById("fullViewModal").classList.remove("show");
+    }
+
+    function sendOrderToWhatsApp(e) {
+      e.preventDefault();
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const address = document.getElementById("custAddress").value.trim();
+      const item = document.getElementById("selectedItem").value.trim();
+      const qty = document.getElementById("qtySelect").value;
+
+      const msg =
+        "নতুন শাড়ি অর্ডার:\n" +
+        `আইটেম: ${item}\n` +
+        `প্যাকেজ: ${qty}\n` +
+        `নাম: ${name}\n` +
+        `ফোন: ${phone}\n` +
+        `ঠিকানা: ${address}\n` +
+        "বিকাশ সেন্ড মানি নম্বর: 01351516231";
+
+      window.open("https://wa.me/8801898697262?text=" + encodeURIComponent(msg), "_blank");
+    }
+
+    let touchStartX = 0;
+    const sliderBox = document.getElementById("sliderBox");
+    sliderBox.addEventListener("touchstart", e => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    sliderBox.addEventListener("touchend", e => {
+      const touchEndX = e.changedTouches[0].screenX;
+      if (touchEndX < touchStartX - 35) nextSlide();
+      if (touchEndX > touchStartX + 35) prevSlide();
+    }, { passive: true });
+
+    renderThumbs();
+    showSlide(1);
+  </script>
+</body>
+  </html>
